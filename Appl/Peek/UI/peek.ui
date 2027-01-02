@@ -42,6 +42,14 @@ PeekApp = GenApplication {
     }
     children = PeekPrimary;
     gcnList(MANUFACTURER_ID_GEOWORKS, GAGCNLT_WINDOWS) = PeekPrimary;
+    /* Long name of the help file in USERDATA\HELP (sources: Help/). Windows
+     * name their topic with ATTR_GEN_HELP_CONTEXT; the UI then supplies
+     * the "?" button and the F1 key. */
+    hints = {
+        ATTR_GEN_HELP_FILE {
+            char "Peek Help",0
+        }
+    }
 }
 
 visMoniker PeekTextMoniker = "Peek";
@@ -56,6 +64,9 @@ PeekPrimary = GenPrimary {
                PeekInfoDialog, PeekNoticeDialog;
     hints = {
         HINT_PRIMARY_NO_FILE_MENU,
+        ATTR_GEN_HELP_CONTEXT {
+            char "TOC",0
+        },
         HINT_SIZE_WINDOW_AS_DESIRED,
         HINT_ORIENT_CHILDREN_VERTICALLY,
         HINT_CENTER_CHILDREN_HORIZONTALLY
@@ -514,6 +525,9 @@ PeekInfoDialog = GenInteraction {
     type = notification;
     children = PeekInfoTabs, PeekInfoPages, PeekInfoButtons, PeekBlockInfoDialog;
     hints = {
+        ATTR_GEN_HELP_CONTEXT {
+            char "Einzelheiten",0
+        },
         HINT_ORIENT_CHILDREN_VERTICALLY,
         HINT_CENTER_CHILDREN_HORIZONTALLY,
         HINT_KEEP_INITIALLY_ONSCREEN
@@ -1069,6 +1083,9 @@ PeekBlockInfoDialog = GenInteraction ignoreDirty {
     type = notification;
     children = PeekBlockInfoBody, PeekBlockInfoOK;
     hints = {
+        ATTR_GEN_HELP_CONTEXT {
+            char "Block",0
+        },
         HINT_ORIENT_CHILDREN_VERTICALLY,
         HINT_CENTER_CHILDREN_HORIZONTALLY,
         HINT_KEEP_INITIALLY_ONSCREEN

@@ -1,0 +1,87 @@
+# TOC | Peek – Hilfe
+Peek zeigt, welche Programme, Bibliotheken und Treiber gerade geladen sind und wie viel Speicher und wie viele Handles sie belegen. Die Anzeige erneuert sich von selbst, etwa jede Sekunde.
+> Die Liste -> Liste
+> Die Summen unter der Liste -> Summen
+> Einzelheiten zu einem Programm -> Einzelheiten
+> Speicherblöcke ansehen -> Speicher
+> Ein einzelner Block -> Block
+> Ein Programm beenden -> Beenden
+> Menü Options -> Optionen
+> Begriffe -> Begriffe
+
+# Liste | Die Liste
+* **Applications** zeigt die laufenden Programme.
+* **Processes** zeigt alles, was geladen ist, auch Bibliotheken und Treiber.
+**Spalten**
+* **PID:** Kennung, die GEOS vergibt
+* **Name:** Name des Programms
+* **Status:** Active hat gerade gerechnet, Idle wartet, Loaded ist geladen und hat keinen eigenen Thread, Ending wird beendet.
+* **RAM:** belegter Hauptspeicher
+* **Fixed RAM:** der Teil davon, den GEOS nicht verschieben kann
+* **Handles:** Zahl der Handles
+Ein Klick auf einen Spaltentitel sortiert danach. Der kleine Pfeil zeigt die Richtung, ein zweiter Klick dreht sie um.
+Ein Doppelklick auf eine Zeile oder der Knopf **More Information** zeigt die [Einzelheiten](Einzelheiten).
+
+# Summen | Die Summen unter der Liste
+Unter der Liste stehen die Werte für das ganze System, getrennt nach Speicher und Handles: belegt, fest, frei und gesamt.
+* Gezählt wird der Speicher, den GEOS im Hauptspeicher verwaltet. Der ganze eingebaute Speicher des Rechners ist größer.
+* Der feste Teil ist im belegten schon enthalten.
+* Die Werte sind auf KB gerundet. Beim Zusammenzählen kann 1 KB fehlen.
+
+# Einzelheiten | Einzelheiten zu einem Programm
+Wähle eine Zeile und klick auf **More Information**. Das Fenster hat fünf Karten:
+* **Summary:** Name, Art, Version und Aktivität
+* **Memory:** belegter, fester und ausgelagerter Speicher, dazu die Höchstwerte
+* **Threads:** Priorität, Rechenzeit und Warteschlange
+* **Dependencies:** welche Bibliotheken das Programm benutzt
+* **Memory Display:** alle Speicherblöcke, siehe [Speicherblöcke ansehen](Speicher)
+Ein Klick auf das Zeichen vor einer Gruppe klappt sie auf und zu.
+Höchstwerte und Zeiten gelten, seit Peek das Programm zum ersten Mal gesehen hat.
+
+# Speicher | Speicherblöcke ansehen
+Die Karte **Memory Display** zeigt, wo die Blöcke eines Programms liegen.
+* **Table view:** eine Zeile je Block. Die Spalte zeigt den Ort.
+* **Graph view:** ein Bild, jeder Block ist ein Kästchen.
+**Orte**
+* **Conv.:** Hauptspeicher bis 640 KB
+* **Upper:** oberer Speicher
+* **EMS, XMS/Ext:** Erweiterungsspeicher
+* **Disk:** auf die Festplatte ausgelagert
+* **Other:** unbekannt
+* **Discard:** verworfen, GEOS lädt den Block bei Bedarf neu
+**Zeichen**
+* Ein Ausrufezeichen steht an festen Blöcken.
+* Pfeile in der Tabelle zeigen, woher ein Block gekommen ist. Im Bild hat ein verschobener Block einen doppelten Rand.
+Ein Doppelklick auf einen Block zeigt [seine Daten](Block).
+
+# Block | Ein einzelner Block
+Wähle in der Karte Memory Display einen Block und klick auf **More Information**. Das Fenster zeigt unter anderem:
+* **Owner:** wem der Block gehört
+* **Allocated size:** seine Größe
+* **Type:** was darin steht, soweit Peek es erkennt
+* **Current tier:** wo er gerade liegt
+* **Mobility:** Movable ist verschiebbar, Fixed fest
+* **Discardable, Swappable:** ob GEOS ihn verwerfen oder auslagern darf
+* **Observed moves:** wie oft Peek ihn wandern sah
+Steht bei einem Wert **Not applicable**, gibt es ihn für diesen Block nicht.
+
+# Beenden | Ein Programm beenden
+1. Wähle das Programm in der Liste.
+2. Klick auf **Quit** und bestätige mit **OK**.
+Das Programm beendet sich wie über sein eigenes Menü. Speichere vorher offene Dokumente.
+**Wenn das nicht geht**
+* **Force Quit** löst das Programm ohne diese Rückfragen aus dem System. Den Knopf gibt es erst, wenn du ihn im Menü **Options** einschaltest.
+* Dabei können Daten verloren gehen, und GEOS kann instabil werden. Ein abgestürztes Programm reagiert vielleicht auch darauf nicht.
+Wichtige Teile des Systems lassen sich nicht beenden.
+
+# Optionen | Menü Options
+* **Horizontal Memory graphs, Vertical Memory graphs:** Richtung der Bilder in Memory Display
+* **Enable Force Quit:** zeigt den Knopf Force Quit. Peek fragt vorher nach. Siehe [Ein Programm beenden](Beenden).
+Peek merkt sich beides in der GEOS.INI.
+
+# Begriffe | Begriffe
+* **Geode:** alles, was GEOS laden kann, also Programme, Bibliotheken und Treiber
+* **Handle:** Nummer, unter der GEOS einen Speicherblock, eine Datei oder einen Thread verwaltet
+* **Thread:** ein eigener Ablauf innerhalb eines Programms
+* **Fester Block:** bleibt immer an derselben Stelle im Speicher
+* **Auslagern:** GEOS legt einen Block woanders ab, um Platz im Hauptspeicher zu schaffen

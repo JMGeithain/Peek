@@ -1,0 +1,87 @@
+# TOC | Peek – Help
+Peek shows which applications, libraries and drivers are loaded and how much memory and how many handles they use. The display updates itself about once a second.
+> The list -> Liste
+> The totals below the list -> Summen
+> Details of an application -> Einzelheiten
+> Viewing memory blocks -> Speicher
+> A single block -> Block
+> Quitting an application -> Beenden
+> Options menu -> Optionen
+> Terms -> Begriffe
+
+# Liste | The list
+* **Applications** shows the running applications.
+* **Processes** shows everything that is loaded, including libraries and drivers.
+**Columns**
+* **PID:** number given by GEOS
+* **Name:** name of the application
+* **Status:** Active has just used the processor, Idle is waiting, Loaded has no thread of its own, Ending is being closed.
+* **RAM:** main memory in use
+* **Fixed RAM:** the part of it that GEOS cannot move
+* **Handles:** number of handles
+Click a column title to sort by it. The small arrow shows the direction, a second click reverses it.
+Double-click a row or click **More Information** to see the [details](Einzelheiten).
+
+# Summen | The totals below the list
+Below the list are the values for the whole system, for memory and for handles: used, fixed, available and total.
+* Only the main memory managed by GEOS is counted. The memory installed in the computer is larger.
+* The fixed part is already included in the used part.
+* Values are rounded to whole KB, so sums may differ by 1 KB.
+
+# Einzelheiten | Details of an application
+Select a row and click **More Information**. The window has five tabs:
+* **Summary:** name, type, version and activity
+* **Memory:** used, fixed and swapped memory and the peak values
+* **Threads:** priority, processor use and queue
+* **Dependencies:** the libraries used by the application
+* **Memory Display:** all memory blocks, see [Viewing memory blocks](Speicher)
+Click the sign in front of a group to open or close it.
+Peak values and times count from the moment Peek first saw the application.
+
+# Speicher | Viewing memory blocks
+The tab **Memory Display** shows where the blocks of an application are.
+* **Table view:** one row for each block. The column shows the place.
+* **Graph view:** a picture with one box for each block.
+**Places**
+* **Conv.:** main memory up to 640 KB
+* **Upper:** upper memory
+* **EMS, XMS/Ext:** expanded and extended memory
+* **Disk:** swapped to the hard disk
+* **Other:** unknown
+* **Discard:** discarded, GEOS loads the block again when needed
+**Signs**
+* An exclamation mark stands for a fixed block.
+* Arrows in the table show where a block came from. In the picture, a moved block has a double outline.
+Double-click a block to see [its data](Block).
+
+# Block | A single block
+Select a block in the tab Memory Display and click **More Information**. Among other things, the window shows:
+* **Owner:** who owns the block
+* **Allocated size:** its size
+* **Type:** what it contains, as far as Peek can tell
+* **Current tier:** where it is now
+* **Mobility:** Movable or Fixed
+* **Discardable, Swappable:** whether GEOS may discard or swap it
+* **Observed moves:** how often Peek saw it move
+**Not applicable** means that this block has no such value.
+
+# Beenden | Quitting an application
+1. Select the application in the list.
+2. Click **Quit** and confirm with **OK**.
+The application closes as if you had used its own menu. Save open documents first.
+**If this does not work**
+* **Force Quit** removes the application from the system without its usual questions. The button only appears after you turn it on in the **Options** menu.
+* You may lose data, and GEOS may become unstable. A frozen application may not react to this either.
+Important parts of the system cannot be closed.
+
+# Optionen | Options menu
+* **Horizontal Memory graphs, Vertical Memory graphs:** direction of the pictures in Memory Display
+* **Enable Force Quit:** shows the button Force Quit. Peek asks first. See [Quitting an application](Beenden).
+Peek stores both settings in GEOS.INI.
+
+# Begriffe | Terms
+* **Geode:** anything GEOS can load: applications, libraries and drivers
+* **Handle:** number that GEOS uses for a memory block, a file or a thread
+* **Thread:** a separate flow of work within an application
+* **Fixed block:** always stays at the same place in memory
+* **Swapping:** GEOS moves a block elsewhere to make room in main memory

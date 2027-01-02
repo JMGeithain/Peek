@@ -6,6 +6,19 @@ Peek provides a graphical view of the applications, processes, libraries, driver
 
 **Current release:** 0.10.6.1 (22 December 2026)
 
+**Help added in this fork (2 January 2027):** Peek now has a native GEOS help file in German and English. The "?" in the title bar and F1 open it. In *More Information* and *Memory Block Information* it opens on the matching page. Nothing else in Peek was changed.
+
+![Help](Help/peek-help.png)
+
+- `Release/peek.geo` / `Release/peekec.geo`: normal and error-checking build with help support, for `WORLD`
+- `Release/deutsch/PEEKH.000` or `Release/english/PEEKH.000`: copy **one** of them to `USERDATA\HELP` (both use the name "Peek Help")
+- `Help/`: help texts and `hilfe.py`, which builds the help files:
+
+```sh
+python3 Help/hilfe.py Help/peek-de.txt "Peek Help" Release/deutsch/PEEKH.000
+python3 Help/hilfe.py Help/peek-en.txt "Peek Help" Release/english/PEEKH.000
+```
+
 ## Features
 
 - **Applications and Processes:** Browse loaded GEOS geodes with live status, resident RAM, fixed RAM and handle counts. Sort by any column.
